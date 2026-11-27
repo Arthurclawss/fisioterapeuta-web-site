@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { contact, faqs, testimonials } from '../data/site-content';
+import ContactQuiz from './ContactQuiz';
 import FoldText from './FoldText';
 
 function Arrow() {
@@ -49,51 +50,73 @@ export default function ClosingSections() {
 
   return <div className="closing-story">
     <div className="patient-stage">
-    <section id="depoimentos" className="patient-section" aria-labelledby="patient-title">
-      <div className="patient-grain" aria-hidden="true" />
-      <div className="patient-content" ref={patientContent}>
-        <p className="section-label patient-kicker">05 — EXPERIÊNCIAS E DÚVIDAS</p>
-        <div className="patient-grid">
-          <div className="testimonial-column">
-            <h2 id="patient-title"><span className="split-heading-lead">O que dizem</span><br /><em><FoldText text="os pacientes." /></em></h2>
-            <p className="patient-intro">Conheça as experiências de quem já foi atendido pelo Dr. Rudy, nas avaliações publicadas no Google.</p>
-            <div className="testimonial-card">
-              <div className="testimonial-card-top"><span className="quote-mark" aria-hidden="true">“</span><span className="review-source">AVALIAÇÕES NO GOOGLE</span></div>
-              <div className="testimonial-live" aria-live="polite" aria-atomic="true">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={quoteIndex} initial={{ opacity: 0, x: reduced ? 0 : 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduced ? 0 : -12 }} transition={{ duration: reduced ? 0 : 0.2 }} onAnimationComplete={refresh}>
-                    <span className="review-stars" role="img" aria-label={`${quote.rating} de 5 estrelas`}><span aria-hidden="true">{'★'.repeat(quote.rating)}</span></span>
-                    <blockquote>{quote.quote}</blockquote>
-                    <div className="testimonial-person"><span className="testimonial-avatar" aria-hidden="true">{quote.initials}</span><div><strong>{quote.name}</strong><span>Avaliação publicada no Google</span></div></div>
-                  </motion.div>
-                </AnimatePresence>
+      <section id="depoimentos" className="patient-section" aria-labelledby="patient-title">
+        <div className="patient-grain" aria-hidden="true" />
+        <div className="patient-content" ref={patientContent}>
+          <p className="section-label patient-kicker">05 — EXPERIÊNCIAS E DÚVIDAS</p>
+          <div className="patient-grid">
+            <div className="testimonial-column">
+              <h2 id="patient-title"><span className="split-heading-lead">O que dizem</span><br /><em><FoldText text="os pacientes." /></em></h2>
+              <p className="patient-intro">Conheça as experiências de quem já foi atendido pelo Dr. Rudy, nas avaliações publicadas no Google.</p>
+              <div className="testimonial-card">
+                <div className="testimonial-card-top"><span className="quote-mark" aria-hidden="true">“</span><span className="review-source">AVALIAÇÕES NO GOOGLE</span></div>
+                <div className="testimonial-live" aria-live="polite" aria-atomic="true">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div key={quoteIndex} initial={{ opacity: 0, x: reduced ? 0 : 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduced ? 0 : -12 }} transition={{ duration: reduced ? 0 : 0.2 }} onAnimationComplete={refresh}>
+                      <span className="review-stars" role="img" aria-label={`${quote.rating} de 5 estrelas`}><span aria-hidden="true">{'★'.repeat(quote.rating)}</span></span>
+                      <blockquote>{quote.quote}</blockquote>
+                      <div className="testimonial-person"><span className="testimonial-avatar" aria-hidden="true">{quote.initials}</span><div><strong>{quote.name}</strong><span>Avaliação publicada no Google</span></div></div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+                <div className="testimonial-controls"><span>0{quoteIndex + 1}<span> / 0{testimonials.length}</span></span><div><button type="button" aria-label="Depoimento anterior" onClick={() => setQuoteIndex((quoteIndex + testimonials.length - 1) % testimonials.length)}>←</button><button type="button" aria-label="Próximo depoimento" onClick={() => setQuoteIndex((quoteIndex + 1) % testimonials.length)}>→</button></div></div>
               </div>
-              <div className="testimonial-controls"><span>0{quoteIndex + 1}<span> / 0{testimonials.length}</span></span><div><button type="button" aria-label="Depoimento anterior" onClick={() => setQuoteIndex((quoteIndex + testimonials.length - 1) % testimonials.length)}>←</button><button type="button" aria-label="Próximo depoimento" onClick={() => setQuoteIndex((quoteIndex + 1) % testimonials.length)}>→</button></div></div>
+              <p className="testimonial-note">Relatos individuais de pacientes. Cada experiência de cuidado é única.</p>
             </div>
-            <p className="testimonial-note">Relatos individuais de pacientes. Cada experiência de cuidado é única.</p>
+            <div id="duvidas" className="faq-column">
+              <span className="small-eyebrow">PERGUNTAS FREQUENTES</span>
+              <h2><span className="split-heading-lead">Antes do</span><br /><em><FoldText text="primeiro passo." /></em></h2>
+              <div className="faq-list">
+                {faqs.map((faq, index) => <div className="faq-item" key={faq.question}>
+                  <h3><button id={`faq-question-${index}`} aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span className="faq-number">0{index + 1}</span><span>{faq.question}</span><span className="faq-plus" aria-hidden="true">{openFaq === index ? '−' : '+'}</span></button></h3>
+                  <AnimatePresence initial={false}>{openFaq === index && <motion.div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.25 }} onAnimationComplete={refresh}><p>{faq.answer}</p></motion.div>}</AnimatePresence>
+                </div>)}
+              </div>
+              <button type="button" className="primary-button faq-contact" onClick={whatsapp}>Falar com o Dr. Rudy no WhatsApp <span><Arrow /></span></button>
+            </div>
           </div>
-          <div id="duvidas" className="faq-column">
-            <span className="small-eyebrow">PERGUNTAS FREQUENTES</span>
-            <h2><span className="split-heading-lead">Antes do</span><br /><em><FoldText text="primeiro passo." /></em></h2>
-            <div className="faq-list">
-              {faqs.map((faq, index) => <div className="faq-item" key={faq.question}>
-                <h3><button id={`faq-question-${index}`} aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span className="faq-number">0{index + 1}</span><span>{faq.question}</span><span className="faq-plus" aria-hidden="true">{openFaq === index ? '−' : '+'}</span></button></h3>
-                <AnimatePresence initial={false}>{openFaq === index && <motion.div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.25 }} onAnimationComplete={refresh}><p>{faq.answer}</p></motion.div>}</AnimatePresence>
-              </div>)}
+          <div className="patient-bottom"><span>O PRÓXIMO PASSO COMEÇA COM UMA CONVERSA.</span><a href="#questionario">PREENCHER QUESTIONÁRIO <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </section>
+
+      <section id="questionario" className="quiz-section" aria-labelledby="quiz-section-title">
+        <div className="quiz-section-inner">
+          <p className="section-label quiz-kicker">06 — PRIMEIRO CONTATO</p>
+          <div className="quiz-section-grid">
+            <div className="quiz-intro">
+              <h2 id="quiz-section-title"><span className="split-heading-lead">Conte um pouco sobre</span><br /><em><FoldText text="o que motivou sua busca." /></em></h2>
+              <p className="quiz-lead">Responda a algumas perguntas simples para facilitar o primeiro contato e o agendamento da sua avaliação.</p>
+              <div className="quiz-disclaimer">
+                <span>Este formulário não substitui uma consulta ou avaliação fisioterapêutica.</span>
+              </div>
+              <p className="quiz-direct">
+                Prefere falar diretamente?{' '}
+                <button type="button" className="quiz-direct-link" onClick={whatsapp}>
+                  Chame no WhatsApp sem responder às perguntas
+                </button>.
+              </p>
             </div>
-            <button type="button" className="primary-button faq-contact" onClick={whatsapp}>Falar com o Dr. Rudy no WhatsApp <span><Arrow /></span></button>
+            <ContactQuiz />
           </div>
         </div>
-        <div className="patient-bottom"><span>O PRÓXIMO PASSO COMEÇA COM UMA CONVERSA.</span><a href="#contato">ENCONTRE O RUDY <span aria-hidden="true">↓</span></a></div>
-      </div>
-    </section>
-    </div>
+      </section>
+    </div >
 
     <div className="closing-shell">
       <div className="closing-scene">
         <div className="closing-backdrop" aria-hidden="true"><Image src="/images/rudy-logo.png" width={2167} height={726} alt="" className="closing-watermark" sizes="100vw" /><div className="closing-orbit" /></div>
         <section id="contato" className="contact-final" aria-labelledby="contact-title">
-          <p className="section-label">06 — LOCALIZAÇÃO E AGENDAMENTO</p>
+          <p className="section-label">07 — LOCALIZAÇÃO E AGENDAMENTO</p>
           <div className="contact-main-grid">
             <div className="contact-intro">
               <h2 id="contact-title"><FoldText text="Seu próximo" /><br /><FoldText text="movimento" /><br /><em><FoldText text="começa aqui." /></em></h2>
@@ -125,5 +148,5 @@ export default function ClosingSections() {
     </div>
 
     <dialog ref={dialog} className="whatsapp-dialog" aria-labelledby="whatsapp-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}><div><button className="dialog-close" type="button" aria-label="Fechar aviso" onClick={() => dialog.current.close()}>×</button><span className="small-eyebrow">FALE COM O RUDY</span><h2 id="whatsapp-dialog-title">Vamos <em>conversar?</em></h2><p>O número de WhatsApp desta prévia é demonstrativo. Enquanto isso, você pode entrar em contato pelo Instagram oficial.</p><a className="primary-button" href={contact.instagram} target="_blank" rel="noopener noreferrer">Abrir Instagram <span><Arrow /></span></a></div></dialog>
-  </div>;
+  </div >;
 }

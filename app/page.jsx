@@ -80,7 +80,7 @@ export default function Home() {
           const scroll = gsap.timeline({ scrollTrigger: { id: 'hero-transition', trigger: '.hero-stage', start: 'top top', end: '+=400%', scrub: 0.45, pin: '.hero-scene', anticipatePin: 1, invalidateOnRefresh: true } });
           scroll.to('.hero-copy', { y: -28, autoAlpha: 0, duration: 0.32, ease: 'sine.inOut' }, 0)
             .to('.portrait-caption, .hero-footer', { autoAlpha: 0, y: -12, duration: 0.28, ease: 'sine.inOut' }, 0)
-            .to(portrait, { x: () => window.innerWidth * 0.025 - portrait.offsetLeft, scale: 0.88, transformOrigin: 'left bottom', force3D: true, duration: 0.79, ease: 'sine.inOut' }, 0.06)
+            .to(portrait, { x: () => window.innerWidth * 0.025 - portrait.offsetLeft, yPercent: -6, scale: 0.92, transformOrigin: 'left bottom', force3D: true, duration: 0.79, ease: 'sine.inOut' }, 0.06)
             .to('.scene-watermark-layer', { xPercent: -4, duration: 0.85, ease: 'sine.inOut' }, 0)
             .to('.scene-watermark', { opacity: 0.035, duration: 0.85, ease: 'sine.inOut' }, 0)
             .fromTo('.scene-reading-shade', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, 0.45)
@@ -153,7 +153,7 @@ export default function Home() {
           });
           gsap.timeline({
             defaults: { ease: 'power2.out' },
-            scrollTrigger: { id: 'patient-entrance', trigger: '.patient-stage', start: 'top 70%', end: 'top 8%', scrub: 0.25 },
+            scrollTrigger: { id: 'patient-entrance', trigger: '.patient-stage', start: 'top 70%', end: 'top 8%', scrub: 0.45 },
           })
             .fromTo('.patient-kicker, .patient-intro', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.045 }, 0)
             .fromTo('.testimonial-card, .testimonial-note', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.04 }, 0.12)
@@ -164,20 +164,39 @@ export default function Home() {
             .fromTo('#patient-title .fold-piece', foldFrom, { ...foldTo, duration: 0.36, stagger: { amount: 0.1 } }, 0.22)
             .fromTo(text.faq.words, { yPercent: 65, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.38, stagger: { amount: 0.14 } }, 0.15)
             .fromTo('.faq-column h2 .fold-piece', foldFrom, { ...foldTo, duration: 0.34, stagger: { amount: 0.08 } }, 0.28);
+
+          ScrollTrigger.create({
+            id: 'quiz-hold', trigger: '#questionario', start: 'top top',
+            end: () => `+=${Math.min(220, window.innerHeight * 0.22)}`,
+            pin: true, pinSpacing: true, anticipatePin: 0, invalidateOnRefresh: true,
+          });
+          const quizEntrance = gsap.timeline({
+            defaults: { ease: 'power2.out' },
+            scrollTrigger: { id: 'quiz-entrance', trigger: '#questionario', start: 'top 78%', end: 'top 18%', scrub: 0.45 },
+          });
+          quizEntrance
+            .fromTo('.quiz-kicker, .quiz-lead', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.045 }, 0)
+            .fromTo('.quiz-disclaimer, .quiz-direct', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05 }, 0.1)
+            .fromTo('.contact-quiz', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55 }, 0.12)
+            .fromTo(text.quiz.words, { yPercent: 65, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.42, stagger: { amount: 0.18 } }, 0.12)
+            .fromTo('#quiz-section-title .fold-piece', foldFrom, { ...foldTo, duration: 0.36, stagger: { amount: 0.1 } }, 0.22);
+
           // Reveal the contact scene as a stationary surface. Transforming its
           // background exposed a dark strip below it during the curtain reveal.
           ScrollTrigger.create({
             id: 'closing-reveal', trigger: '.patient-stage', start: 'bottom bottom', end: '+=100%', pin: '.closing-scene', pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
           });
           gsap.fromTo('.contact-intro .fold-piece', foldFrom, { ...foldTo, duration: 1.1, stagger: 0.14, ease: 'power2.out', scrollTrigger: { trigger: '.patient-stage', start: 'bottom 65%', end: 'bottom top', scrub: 0.85 } });
+          gsap.fromTo('.contact-intro > p, .contact-whatsapp, .contact-phone, .contact-location', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.patient-stage', start: 'bottom 68%', end: 'bottom top', scrub: 0.85 } });
         });
         media.add('(max-width: 899px), (max-height: 759px)', () => {
-          for (const heading of [text.patients, text.faq]) {
+          for (const heading of [text.patients, text.faq, text.quiz]) {
             gsap.fromTo(heading.words, { yPercent: 35, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.65, delay: 0.15, stagger: 0.045, scrollTrigger: { trigger: heading.elements[0], start: 'top 75%', once: true } });
           }
-          for (const heading of ['#patient-title', '.faq-column h2']) {
+          for (const heading of ['#patient-title', '.faq-column h2', '#quiz-section-title']) {
             gsap.fromTo(`${heading} .fold-piece`, foldFrom, { ...foldTo, duration: 0.9, delay: 0.2, stagger: 0.09, scrollTrigger: { trigger: heading, start: 'top 72%', once: true } });
           }
+          gsap.fromTo('.quiz-kicker, .quiz-lead, .quiz-disclaimer, .quiz-direct, .contact-quiz', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '#questionario', start: 'top 80%', once: true } });
           gsap.fromTo('.contact-intro .fold-piece', foldFrom, { ...foldTo, duration: 1.25, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: '#contact-title', start: 'top 80%', once: true } });
         });
         return () => text.revert();

@@ -3,8 +3,8 @@ export const contact = {
   instagram: 'https://www.instagram.com/dr.rudymollick/',
   email: 'rudymollick@outlook.com',
   // Temporary contact supplied by the site owner; preserve the supplied digits.
-  whatsapp: '558488734892',
-  whatsappLabel: '(84) 8873-4892',
+  whatsapp: '5584991792323',
+  whatsappLabel: '(84) 99179-2323',
   hours: 'Atendimento exclusivo mediante agendamento prévio.',
   registration: null,
 };
@@ -23,4 +23,41 @@ export const faqs = [
   { question: 'Quais são as formas de pagamento?', answer: 'Consulte os valores e as formas de pagamento diretamente com o Rudy antes de confirmar o seu horário.' },
   { question: 'O que devo levar à primeira consulta?', answer: 'Ao agendar, pergunte quais documentos e exames anteriores são necessários para o seu atendimento.' },
   { question: 'Como encontro o local de atendimento?', answer: `O endereço informado é ${contact.address}. Você pode consultar o mapa e traçar sua rota na seção de localização.` },
+];
+
+export const contactQuestions = [
+  {
+    key: 'Motivo do contato',
+    question: 'Qual é o principal motivo do seu contato?',
+    options: [
+      'Dor lombar ou sintomas que irradiam para a perna.',
+      'Dor cervical ou nos ombros.',
+      'Hérnia de disco previamente diagnosticada.',
+      'Lesão musculoesquelética ou recuperação funcional.',
+      'Dor relacionada ao esporte ou treinamento.',
+      'Outra condição ou interesse em avaliação.',
+    ],
+  },
+  {
+    key: 'Tempo dos sintomas',
+    question: 'Há quanto tempo você apresenta esses sintomas?',
+    options: [
+      'Há poucos dias.',
+      'Há algumas semanas.',
+      'Há alguns meses.',
+      'Há mais de um ano.',
+      'Não se aplica.',
+    ],
+  },
+  {
+    key: 'Período de preferência',
+    question: 'Qual período costuma ser mais conveniente para você?',
+    options: [
+      'Manhã.',
+      'Tarde.',
+      'Noite.',
+      'Sábado.',
+      'Tenho flexibilidade de horário.',
+    ],
+  },
 ];
